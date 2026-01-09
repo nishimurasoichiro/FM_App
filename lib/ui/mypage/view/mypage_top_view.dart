@@ -67,23 +67,23 @@ class _MyPageTopViewState extends ConsumerState<MyPageTopView> {
               ),
               child: const Text('商品を出品'),
             ),
-            ElevatedButton(
-              onPressed: () async {
-                try {
-                  final provider = ItemTestDataProvider();
-                  await provider.addTestItems();
-
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('テストデータを20件追加しました')),
-                  );
-                } catch (e) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('テストデータ追加に失敗しました')),
-                  );
-                }
-              },
-              child: const Text('テストデータを追加'),
-            ),
+            // ElevatedButton(
+            //   onPressed: () async {
+            //     try {
+            //       final provider = ItemTestDataProvider();
+            //       await provider.addTestItems();
+            //
+            //       ScaffoldMessenger.of(context).showSnackBar(
+            //         const SnackBar(content: Text('テストデータを20件追加しました')),
+            //       );
+            //     } catch (e) {
+            //       ScaffoldMessenger.of(context).showSnackBar(
+            //         const SnackBar(content: Text('テストデータ追加に失敗しました')),
+            //       );
+            //     }
+            //   },
+            //   child: const Text('テストデータを追加'),
+            // ),
           ],
         ),
       ),
