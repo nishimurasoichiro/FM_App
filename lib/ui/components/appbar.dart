@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 class AppBer extends StatelessWidget implements PreferredSizeWidget {
-  const AppBer({super.key});
+  final String? title;
+
+  const AppBer({super.key, this.title});
 
   @override
   Size get preferredSize => const Size.fromHeight(100);
@@ -9,8 +11,15 @@ class AppBer extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: const Color(0xFF4c6cb3),
-      title: const Text('フリマフリマ'),
+      backgroundColor: const Color(0xFF00ffff),
+      title: Text(
+        title ?? 'フリマフリマ', // nullの場合はデフォルトタイトル
+        style: const TextStyle(
+          color: Colors.black,
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+      centerTitle: true,
     );
   }
 }

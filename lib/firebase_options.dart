@@ -41,54 +41,49 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAruxdG2PXjliSYKCCwa4CZNMf37-dyaAE',
-    appId: '1:946028937182:web:2e10195eec0ce7053d274f',
-    messagingSenderId: '946028937182',
-    projectId: 'fleamarketpractice',
-    authDomain: 'fleamarketpractice.firebaseapp.com',
-    databaseURL: 'https://fleamarketpractice-default-rtdb.firebaseio.com',
-    storageBucket: 'fleamarketpractice.firebasestorage.app',
-    measurementId: 'G-D9V28PLCB6',
+    apiKey: 'AIzaSyD78SyW2RLj34fDTKRyuwBpFVNTNp6d_V0',
+    appId: '1:8985111562:web:6c9380bf85cf492aadc3f3',
+    messagingSenderId: '8985111562',
+    projectId: 'freemarket-cebe0',
+    authDomain: 'freemarket-cebe0.firebaseapp.com',
+    storageBucket: 'freemarket-cebe0.firebasestorage.app',
+    measurementId: 'G-6EVW3HVML1',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAGaefE9Nw06pLSlaJMk9dynOduoEGtp18',
-    appId: '1:946028937182:android:cb6a7f28270613c83d274f',
-    messagingSenderId: '946028937182',
-    projectId: 'fleamarketpractice',
-    databaseURL: 'https://fleamarketpractice-default-rtdb.firebaseio.com',
-    storageBucket: 'fleamarketpractice.firebasestorage.app',
+    apiKey: 'AIzaSyBeUXYMsmKQyLUhmGyg_nqaRR-HMk3qXbU',
+    appId: '1:8985111562:android:21299276d69f8577adc3f3',
+    messagingSenderId: '8985111562',
+    projectId: 'freemarket-cebe0',
+    storageBucket: 'freemarket-cebe0.firebasestorage.app',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDEaMkCT0cP3XqiTGhPvcLewkpIF-Nr0iY',
-    appId: '1:946028937182:ios:67e237b42583af273d274f',
-    messagingSenderId: '946028937182',
-    projectId: 'fleamarketpractice',
-    databaseURL: 'https://fleamarketpractice-default-rtdb.firebaseio.com',
-    storageBucket: 'fleamarketpractice.firebasestorage.app',
+    apiKey: 'AIzaSyAkalreZ5X5yQdL1fjOpb00v5mbgh1E0PE',
+    appId: '1:8985111562:ios:1b9f402590343751adc3f3',
+    messagingSenderId: '8985111562',
+    projectId: 'freemarket-cebe0',
+    storageBucket: 'freemarket-cebe0.firebasestorage.app',
     iosBundleId: 'com.example.fmApp',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyDEaMkCT0cP3XqiTGhPvcLewkpIF-Nr0iY',
-    appId: '1:946028937182:ios:67e237b42583af273d274f',
-    messagingSenderId: '946028937182',
-    projectId: 'fleamarketpractice',
-    databaseURL: 'https://fleamarketpractice-default-rtdb.firebaseio.com',
-    storageBucket: 'fleamarketpractice.firebasestorage.app',
+    apiKey: 'AIzaSyAkalreZ5X5yQdL1fjOpb00v5mbgh1E0PE',
+    appId: '1:8985111562:ios:1b9f402590343751adc3f3',
+    messagingSenderId: '8985111562',
+    projectId: 'freemarket-cebe0',
+    storageBucket: 'freemarket-cebe0.firebasestorage.app',
     iosBundleId: 'com.example.fmApp',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAruxdG2PXjliSYKCCwa4CZNMf37-dyaAE',
-    appId: '1:946028937182:web:b68197d57346f66a3d274f',
-    messagingSenderId: '946028937182',
-    projectId: 'fleamarketpractice',
-    authDomain: 'fleamarketpractice.firebaseapp.com',
-    databaseURL: 'https://fleamarketpractice-default-rtdb.firebaseio.com',
-    storageBucket: 'fleamarketpractice.firebasestorage.app',
-    measurementId: 'G-CM18HXY9JM',
+    apiKey: 'AIzaSyD78SyW2RLj34fDTKRyuwBpFVNTNp6d_V0',
+    appId: '1:8985111562:web:b1c084dfb068072dadc3f3',
+    messagingSenderId: '8985111562',
+    projectId: 'freemarket-cebe0',
+    authDomain: 'freemarket-cebe0.firebaseapp.com',
+    storageBucket: 'freemarket-cebe0.firebasestorage.app',
+    measurementId: 'G-LYEVYMERPJ',
   );
 
 }

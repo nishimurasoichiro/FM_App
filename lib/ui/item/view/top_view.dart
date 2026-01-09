@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:fm_app/ui/item/view/item_list_view.dart';
 
-class SininFormView extends StatefulWidget {
-  const SininFormView({super.key});
+class TopView extends StatefulWidget {
+  const TopView({super.key});
 
   @override
-  State<SininFormView> createState() => _SininFormViewState();
+  State<TopView> createState() => _TopViewState();
 }
 
-class _SininFormViewState extends State<SininFormView> {
+class _TopViewState extends State<TopView> {
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -18,14 +18,6 @@ class _SininFormViewState extends State<SininFormView> {
         children: [
           Column(
             children: [
-              Center(
-                child: Container(
-                  color: Colors.blue,
-                  height: 100,
-                  width: 350,
-                  child: const Text('検索欄未実装'),
-                ),
-              ),
               ItemListView(),
             ],
           ),

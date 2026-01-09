@@ -1,40 +1,80 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
-import 'package:fm_app/ui/item/view/top_view.dart';
+import 'package:fm_app/ui/components/commponents_mainbuttun.dart';
+import 'package:fm_app/ui/user/provider/logout_provider.dart';
+import 'package:fm_app/ui/user/view/login_form_view.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class MainAppBer extends StatelessWidget implements PreferredSizeWidget {
+class MainAppBer extends ConsumerStatefulWidget implements PreferredSizeWidget {
   const MainAppBer({super.key});
 
   @override
-  Size get preferredSize => const Size.fromHeight(100);
+  ConsumerState<MainAppBer> createState() => _MainAppBerState();
 
+  @override
+  Size get preferredSize => const Size.fromHeight(100);
+}
+
+class _MainAppBerState extends ConsumerState<MainAppBer> {
   @override
   Widget build(BuildContext context) {
     List<String> tabList = ["商品一覧", "マイページ", "未定"];
 
     return AppBar(
       automaticallyImplyLeading: false,
-      backgroundColor: const Color(0xFF4c6cb3),
+      backgroundColor: const Color(0xFF00ffff),
       title: const Text(
         'フリマフリマ',
         style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold),
       ),
       centerTitle: true,
       actions: [
-        ///サインイン/サインアウトボタン
-        // IconButton(icon: Icon(Icons.search), onPressed: () {}),
-        TextButton(
-          onPressed: () {
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                builder: (context) => SininFormView()
-                ));
-          },
-          child: Text('サインイン', style: TextStyle(color: Colors.black)),
-        ),
+        StreamBuilder<User?>(
+          stream: FirebaseAuth.instance.authStateChanges(),
+          builder: (context, snapshot) {
+            final isLoggedIn = snapshot.hasData;
 
-        ///メニューボタン
-        IconButton(icon: Icon(Icons.more_vert), onPressed: () {}),
+            return MainBotton(
+              label: isLoggedIn ? 'ログアウト' : 'サインイン',
+              onPressed: () {
+                if (isLoggedIn) {
+                  // ログアウト確認ダイアログ
+                  showDialog(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: const Text('ログアウトしますか？'),
+                      actions: [
+                        TextButton(
+                          onPressed: () async {
+                            Navigator.of(context).pop(); // ダイアログを閉じる
+                            // ログアウト処理
+                            await ref.read(logoutProvider).logout(context);
+                          },
+                          child: const Text('はい'),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            Navigator.of(context).pop(); // 「いいえ」で閉じる
+                          },
+                          child: const Text('いいえ'),
+                        ),
+                      ],
+                    ),
+                  );
+                } else {
+                  // サインイン画面に遷移
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => LoginTopView(),
+                    ),
+                  );
+                }
+              },
+            );
+          },
+        ),
+        IconButton(icon: const Icon(Icons.more_vert), onPressed: () {}),
       ],
       bottom: TabBar(
         onTap: null,

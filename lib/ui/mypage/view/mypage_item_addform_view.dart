@@ -12,7 +12,7 @@ final List<DropdownMenuItem<int>> ItemStatusList = [
 ];
 
 class ItemAddForm extends StatefulWidget {
-  final int userId;
+  final String userId;
 
   const ItemAddForm({super.key, required this.userId});
 
@@ -30,7 +30,7 @@ class _ItemAddFormState extends State<ItemAddForm> {
 
   @override
   Widget build(BuildContext context) {
-    final provider = Item_add_form_provider(widget.userId);
+    final provider = ItemAddFormProvider(widget.userId);
 
     return Scaffold(
       backgroundColor: Colors.grey[400],

@@ -1,10 +1,11 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../../../model/items_model.dart';
 import '../../components/item_list_card.dart';
 import '../../item/provider/data_input.dart';
 
 class MyPageTopPurchaseditemsListView extends StatefulWidget {
-  final int userId;
+  final String userId;
   const MyPageTopPurchaseditemsListView({super.key, required this.userId});
 
   @override
@@ -20,9 +21,15 @@ class _MyPageTopPurchaseditemsListViewState
   @override
   void initState() {
     super.initState();
-    _itemsFuture = _itemsInput.fetchItems('sold', userId: widget.userId);
-  }
 
+    final fbUser = FirebaseAuth.instance.currentUser;
+    final userId = fbUser?.uid;
+
+    _itemsFuture = _itemsInput.fetchItems(
+      'sold',
+      userId: userId,
+    );
+  }
   @override
   Widget build(BuildContext context) {
     const double containerHeight = 300;
@@ -31,7 +38,7 @@ class _MyPageTopPurchaseditemsListViewState
       height: containerHeight,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.grey[200],
+        color: Color(0xFFFFFFFF),
         border: Border.all(color: Colors.black),
       ),
       child: Column(

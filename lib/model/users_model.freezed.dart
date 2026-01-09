@@ -21,28 +21,14 @@ User _$UserFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$User {
-  int get id => throw _privateConstructorUsedError;
-
-  /// ユーザーid
-  String get name => throw _privateConstructorUsedError;
-
-  ///ユーザー名
-  String get email => throw _privateConstructorUsedError;
-
-  ///メールアドレス
-  String get number => throw _privateConstructorUsedError;
-
-  ///電話番号
-  String get address => throw _privateConstructorUsedError;
-
-  ///発送先住所
-  int get payment => throw _privateConstructorUsedError;
-
-  ///支払い方法
-  int get adminflg => throw _privateConstructorUsedError;
-
-  ///菅理者フラグ
-  @JsonKey(name: 'created_at')
+  String get uid => throw _privateConstructorUsedError; // Firebase Auth uid
+  String get name => throw _privateConstructorUsedError; // ユーザー名
+  String get email => throw _privateConstructorUsedError; // メールアドレス
+  String? get number => throw _privateConstructorUsedError; // 電話番号（任意）
+  String? get address => throw _privateConstructorUsedError; // 住所（任意）
+  int get payment => throw _privateConstructorUsedError; // 支払い方法
+  int get adminflg => throw _privateConstructorUsedError; // 管理者フラグ
+  @JsonKey(name: 'createdAt')
   DateTime get createdAt => throw _privateConstructorUsedError;
 
   /// Serializes this User to a JSON map.
@@ -60,14 +46,14 @@ abstract class $UserCopyWith<$Res> {
       _$UserCopyWithImpl<$Res, User>;
   @useResult
   $Res call({
-    int id,
+    String uid,
     String name,
     String email,
-    String number,
-    String address,
+    String? number,
+    String? address,
     int payment,
     int adminflg,
-    @JsonKey(name: 'created_at') DateTime createdAt,
+    @JsonKey(name: 'createdAt') DateTime createdAt,
   });
 }
 
@@ -86,21 +72,21 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
+    Object? uid = null,
     Object? name = null,
     Object? email = null,
-    Object? number = null,
-    Object? address = null,
+    Object? number = freezed,
+    Object? address = freezed,
     Object? payment = null,
     Object? adminflg = null,
     Object? createdAt = null,
   }) {
     return _then(
       _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as int,
+            uid: null == uid
+                ? _value.uid
+                : uid // ignore: cast_nullable_to_non_nullable
+                      as String,
             name: null == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
@@ -109,14 +95,14 @@ class _$UserCopyWithImpl<$Res, $Val extends User>
                 ? _value.email
                 : email // ignore: cast_nullable_to_non_nullable
                       as String,
-            number: null == number
+            number: freezed == number
                 ? _value.number
                 : number // ignore: cast_nullable_to_non_nullable
-                      as String,
-            address: null == address
+                      as String?,
+            address: freezed == address
                 ? _value.address
                 : address // ignore: cast_nullable_to_non_nullable
-                      as String,
+                      as String?,
             payment: null == payment
                 ? _value.payment
                 : payment // ignore: cast_nullable_to_non_nullable
@@ -144,14 +130,14 @@ abstract class _$$UserImplCopyWith<$Res> implements $UserCopyWith<$Res> {
   @override
   @useResult
   $Res call({
-    int id,
+    String uid,
     String name,
     String email,
-    String number,
-    String address,
+    String? number,
+    String? address,
     int payment,
     int adminflg,
-    @JsonKey(name: 'created_at') DateTime createdAt,
+    @JsonKey(name: 'createdAt') DateTime createdAt,
   });
 }
 
@@ -167,21 +153,21 @@ class __$$UserImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
+    Object? uid = null,
     Object? name = null,
     Object? email = null,
-    Object? number = null,
-    Object? address = null,
+    Object? number = freezed,
+    Object? address = freezed,
     Object? payment = null,
     Object? adminflg = null,
     Object? createdAt = null,
   }) {
     return _then(
       _$UserImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
+        uid: null == uid
+            ? _value.uid
+            : uid // ignore: cast_nullable_to_non_nullable
+                  as String,
         name: null == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
@@ -190,14 +176,14 @@ class __$$UserImplCopyWithImpl<$Res>
             ? _value.email
             : email // ignore: cast_nullable_to_non_nullable
                   as String,
-        number: null == number
+        number: freezed == number
             ? _value.number
             : number // ignore: cast_nullable_to_non_nullable
-                  as String,
-        address: null == address
+                  as String?,
+        address: freezed == address
             ? _value.address
             : address // ignore: cast_nullable_to_non_nullable
-                  as String,
+                  as String?,
         payment: null == payment
             ? _value.payment
             : payment // ignore: cast_nullable_to_non_nullable
@@ -219,54 +205,47 @@ class __$$UserImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$UserImpl implements _User {
   const _$UserImpl({
-    required this.id,
+    required this.uid,
     required this.name,
     required this.email,
-    required this.number,
-    required this.address,
+    this.number,
+    this.address,
     required this.payment,
     required this.adminflg,
-    @JsonKey(name: 'created_at') required this.createdAt,
+    @JsonKey(name: 'createdAt') required this.createdAt,
   });
 
   factory _$UserImpl.fromJson(Map<String, dynamic> json) =>
       _$$UserImplFromJson(json);
 
   @override
-  final int id;
-
-  /// ユーザーid
+  final String uid;
+  // Firebase Auth uid
   @override
   final String name;
-
-  ///ユーザー名
+  // ユーザー名
   @override
   final String email;
-
-  ///メールアドレス
+  // メールアドレス
   @override
-  final String number;
-
-  ///電話番号
+  final String? number;
+  // 電話番号（任意）
   @override
-  final String address;
-
-  ///発送先住所
+  final String? address;
+  // 住所（任意）
   @override
   final int payment;
-
-  ///支払い方法
+  // 支払い方法
   @override
   final int adminflg;
-
-  ///菅理者フラグ
+  // 管理者フラグ
   @override
-  @JsonKey(name: 'created_at')
+  @JsonKey(name: 'createdAt')
   final DateTime createdAt;
 
   @override
   String toString() {
-    return 'User(id: $id, name: $name, email: $email, number: $number, address: $address, payment: $payment, adminflg: $adminflg, createdAt: $createdAt)';
+    return 'User(uid: $uid, name: $name, email: $email, number: $number, address: $address, payment: $payment, adminflg: $adminflg, createdAt: $createdAt)';
   }
 
   @override
@@ -274,7 +253,7 @@ class _$UserImpl implements _User {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$UserImpl &&
-            (identical(other.id, id) || other.id == id) &&
+            (identical(other.uid, uid) || other.uid == uid) &&
             (identical(other.name, name) || other.name == name) &&
             (identical(other.email, email) || other.email == email) &&
             (identical(other.number, number) || other.number == number) &&
@@ -290,7 +269,7 @@ class _$UserImpl implements _User {
   @override
   int get hashCode => Object.hash(
     runtimeType,
-    id,
+    uid,
     name,
     email,
     number,
@@ -316,48 +295,34 @@ class _$UserImpl implements _User {
 
 abstract class _User implements User {
   const factory _User({
-    required final int id,
+    required final String uid,
     required final String name,
     required final String email,
-    required final String number,
-    required final String address,
+    final String? number,
+    final String? address,
     required final int payment,
     required final int adminflg,
-    @JsonKey(name: 'created_at') required final DateTime createdAt,
+    @JsonKey(name: 'createdAt') required final DateTime createdAt,
   }) = _$UserImpl;
 
   factory _User.fromJson(Map<String, dynamic> json) = _$UserImpl.fromJson;
 
   @override
-  int get id;
-
-  /// ユーザーid
+  String get uid; // Firebase Auth uid
   @override
-  String get name;
-
-  ///ユーザー名
+  String get name; // ユーザー名
   @override
-  String get email;
-
-  ///メールアドレス
+  String get email; // メールアドレス
   @override
-  String get number;
-
-  ///電話番号
+  String? get number; // 電話番号（任意）
   @override
-  String get address;
-
-  ///発送先住所
+  String? get address; // 住所（任意）
   @override
-  int get payment;
-
-  ///支払い方法
+  int get payment; // 支払い方法
   @override
-  int get adminflg;
-
-  ///菅理者フラグ
+  int get adminflg; // 管理者フラグ
   @override
-  @JsonKey(name: 'created_at')
+  @JsonKey(name: 'createdAt')
   DateTime get createdAt;
 
   /// Create a copy of User

@@ -2,7 +2,7 @@ import '../model/users_model.dart';
 
 final List<User> users = [
   User(
-    id: 1,
+    uid: '1',
     name: 'テストアカウント1',
     email: 'testtest_1@gmail.com',
     number: '000-0000-0000',
@@ -12,7 +12,7 @@ final List<User> users = [
     createdAt: DateTime(2025, 9, 3),
   ),
   User(
-    id: 2,
+    uid: '2',
     name: 'テストアカウント2',
     email: 'testtest_2@gmail.com',
     number: '000-0000-0000',
@@ -22,7 +22,7 @@ final List<User> users = [
     createdAt: DateTime(2025, 9, 3),
   ),
   User(
-    id: 3,
+    uid: '3',
     name: 'テストアカウント3',
     email: 'testtest_3@gmail.com',
     number: '000-0000-0000',
@@ -32,7 +32,7 @@ final List<User> users = [
     createdAt: DateTime(2025, 9, 3),
   ),
   User(
-    id: 4,
+    uid: '4',
     name: 'テストアカウント4',
     email: 'testtest_4@gmail.com',
     number: '000-0000-0000',
@@ -42,7 +42,7 @@ final List<User> users = [
     createdAt: DateTime(2025, 9, 3),
   ),
   User(
-    id: 5,
+    uid: '5',
     name: 'テストアカウント5',
     email: 'testtest_5@gmail.com',
     number: '000-0000-0000',
@@ -52,7 +52,7 @@ final List<User> users = [
     createdAt: DateTime(2025, 9, 3),
   ),
   User(
-    id: 6,
+    uid: '6',
     name: 'テストアカウント6',
     email: 'testtest_6@gmail.com',
     number: '000-0000-0000',
@@ -62,7 +62,7 @@ final List<User> users = [
     createdAt: DateTime(2025, 9, 3),
   ),
   User(
-    id: 7,
+    uid: '7',
     name: 'テストアカウント7',
     email: 'testtest_7@gmail.com',
     number: '000-0000-0000',
@@ -72,7 +72,7 @@ final List<User> users = [
     createdAt: DateTime(2025, 9, 3),
   ),
   User(
-    id: 8,
+    uid: '8',
     name: 'テストアカウント8',
     email: 'testtest_8@gmail.com',
     number: '000-0000-0000',
@@ -82,7 +82,7 @@ final List<User> users = [
     createdAt: DateTime(2025, 9, 3),
   ),
   User(
-    id: 9,
+    uid: '9',
     name: 'テストアカウント9',
     email: 'testtest_9@gmail.com',
     number: '000-0000-0000',
@@ -92,7 +92,7 @@ final List<User> users = [
     createdAt: DateTime(2025, 9, 3),
   ),
   User(
-    id: 10,
+    uid: '10',
     name: 'テストアカウント10',
     email: 'testtest_10@gmail.com',
     number: '000-0000-0000',

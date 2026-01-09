@@ -29,7 +29,7 @@ class _ItemBuyState extends ConsumerState<ItemBuy> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppBer(),
+      appBar: const AppBer(title: '商品購入',),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Container(

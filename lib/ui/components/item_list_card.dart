@@ -15,6 +15,7 @@ class ItemListCard extends StatelessWidget {
         final item = items[index];
 
         return Card(
+          color: Color(0xFFafeeee),
           child: Column(
             children: [
               ListTile(

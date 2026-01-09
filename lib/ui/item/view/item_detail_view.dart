@@ -18,7 +18,7 @@ class _ItemDetailViewState extends State<ItemDetailView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppBer(),
+      appBar: const AppBer(title: '商品詳細',),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Container(

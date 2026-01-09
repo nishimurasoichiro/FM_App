@@ -1,34 +1,57 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
-import '../../../mocdata/items_mock.dart';
 import '../../../model/items_model.dart';
 
 class ItemsInput {
-  Future<List<Item>> fetchItems(String filter, {int? userId}) async {
-    try {
-      await Future.delayed(const Duration(milliseconds: 200));
+  final CollectionReference itemsCollection =
+  FirebaseFirestore.instance.collection('items');
 
-      List<Item> filtered;
+
+  Future<List<Item>> fetchItems(String filter, {String? userId}) async {
+    try {
+      Query query = itemsCollection;
+
+      // フィルタリング
       switch (filter) {
         case 'active':
-          filtered = items.where((item) => item.status == 1).toList();
+          query = query
+              .where('status', isEqualTo: 1);
           break;
         case 'sold':
-          if (userId != null) {
-            filtered = items
-                .where((item) => item.status == 2 && item.userId == userId)
-                .toList();
-          } else {
-            filtered = items.where((item) => item.status == 2).toList();
-          }
+          query = query
+              .where('status', isEqualTo: 2)
+              .where('buyerID', isEqualTo: userId);
           break;
         default:
-          filtered = items;
+        // 全件取得
+          break;
       }
 
-      debugPrint('取得したモックデータ一覧($filter, userId=$userId): $filtered');
-      return filtered;
+      // クエリ実行
+      final snapshot = await query.get();
+
+      // Firestore ドキュメント → Item 型に変換
+      final itemList = snapshot.docs.map((doc) {
+        final data = doc.data() as Map<String, dynamic>;
+        return Item(
+          id: doc.id,
+          buyerID: data['buyerID'],
+          status: data['status'] ?? 1,
+          userId: data['userId'] ?? 0,
+          name: data['name'] ?? '',
+          price: data['price'] ?? 0,
+          explanation: data['explanation'] ?? '',
+          photo: data['photo'] ?? '',
+          itemStatus: data['itemStatus'] ?? 0,
+          purchaseDate: data['purchaseDate'] != null
+              ? (data['purchaseDate'] as Timestamp).seconds
+              : null,
+        );
+      }).toList();
+
+      return itemList;
     } catch (e, stack) {
-      debugPrint('モックデータ取得エラー: $e');
+      debugPrint('Firestoreデータ取得エラー: $e');
       debugPrint('スタックトレース: $stack');
       return [];
     }

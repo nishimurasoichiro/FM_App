@@ -16,9 +16,9 @@ dynamic toJsonInt(int? value) => value;
 class Item with _$Item {
   const factory Item({
     required String id,
-    int? buyerID,
+    String? buyerID,
     int? status,
-    required int userId,
+    required String userId,
     required String name,
     required int price,
     required String explanation,

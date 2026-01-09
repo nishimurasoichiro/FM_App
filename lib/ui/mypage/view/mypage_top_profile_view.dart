@@ -1,142 +1,37 @@
 import 'package:flutter/material.dart';
-import 'package:fm_app/model/users_model.dart';
-import 'package:fm_app/mocdata/users_mock.dart';
+import 'package:fm_app/ui/mypage/provider/mypage_userrofile_provider.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class MyPageTopProfileView extends StatefulWidget {
-  final int userId;
-  const MyPageTopProfileView({super.key, required this.userId});
+class MyPageTopProfileView extends ConsumerStatefulWidget {
+  const MyPageTopProfileView({super.key});
 
   @override
-  State<MyPageTopProfileView> createState() => _MyPageTopProfileViewState();
+  ConsumerState<MyPageTopProfileView> createState() =>
+      _MyPageTopProfileViewState();
 }
 
-class _MyPageTopProfileViewState extends State<MyPageTopProfileView> {
-  late User _user;
+class _MyPageTopProfileViewState extends ConsumerState<MyPageTopProfileView> {
   bool _isUserIdVisible = false;
 
   @override
   void initState() {
     super.initState();
-    _user = users.firstWhere((u) => u.id == widget.userId);
-  }
-
-  Widget _buildUserIdRow() {
-    const double totalWidth = 250;
-    const double keyFlex = 1;
-    const double valueFlex = 2;
-    const double rowHeight = 40;
-
-    final double keyWidth = totalWidth * keyFlex / (keyFlex + valueFlex);
-    final double valueWidth = totalWidth * valueFlex / (keyFlex + valueFlex);
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
-      child: Container(
-        height: rowHeight,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(
-          color: Colors.grey[400],
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(
-              width: keyWidth,
-              child: const FittedBox(
-                alignment: Alignment.centerLeft,
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  'ユーザーID:',
-                  style: TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            SizedBox(
-              width: valueWidth - 30,
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Text(
-                  _isUserIdVisible ? '${_user.id}' : '---------',
-                  style: const TextStyle(color: Colors.black87),
-                ),
-              ),
-            ),
-            IconButton(
-              icon: Icon(
-                _isUserIdVisible ? Icons.visibility_off : Icons.visibility,
-                size: 20,
-              ),
-              onPressed: () {
-                setState(() {
-                  _isUserIdVisible = !_isUserIdVisible;
-                });
-              },
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildProfileRow(String key, String value) {
-    const double totalWidth = 250;
-    const double keyFlex = 1;
-    const double valueFlex = 2;
-    const double rowHeight = 40;
-
-    final double keyWidth = totalWidth * keyFlex / (keyFlex + valueFlex);
-    final double valueWidth = totalWidth * valueFlex / (keyFlex + valueFlex);
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 5),
-      child: Container(
-        height: rowHeight,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(
-          color: Colors.grey[400],
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(
-              width: keyWidth,
-              child: FittedBox(
-                alignment: Alignment.centerLeft,
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  '$key:',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            SizedBox(
-              width: valueWidth,
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Text(
-                  value,
-                  style: const TextStyle(color: Colors.black87),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+    // ページロード時にユーザー情報を取得
+    ref.read(currentUserProvider.notifier).fetchUser();
   }
 
   @override
   Widget build(BuildContext context) {
+    final user = ref.watch(currentUserProvider);
+
+    if (user == null) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.grey[200],
+        color: Colors.white,
         border: Border.all(color: Colors.black),
       ),
       child: Column(
@@ -144,34 +39,103 @@ class _MyPageTopProfileViewState extends State<MyPageTopProfileView> {
         children: [
           const Text(
             'マイプロフィール',
-            style: TextStyle(
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          _buildUserIdRow(),
-          _buildProfileRow('ユーザー名', _user.name),
-          _buildProfileRow('メールアドレス', _user.email),
-          _buildProfileRow('電話番号', _user.number),
-          _buildProfileRow('住所', _user.address),
+          _buildUserIdRow(user.uid.toString()),
+          _buildProfileRow('ユーザー名', user.name),
+          _buildProfileRow('メールアドレス', user.email),
+          _buildProfileRow('電話番号', user.number ?? '未登録'),
+          _buildProfileRow('住所', user.address ?? '未登録'),
+
           const SizedBox(height: 8),
           Align(
             alignment: Alignment.bottomRight,
             child: ElevatedButton(
               onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.lightGreen[200],
-                foregroundColor: Colors.black,
-                side: const BorderSide(color: Colors.black),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-              ),
               child: const Text('プロフィールを編集'),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildUserIdRow(String userId) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 6),
+        decoration: BoxDecoration(
+          color: const Color(0xFFafeeee),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.black),
+        ),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 120,
+              child: const Text(
+                'ユーザーID: ',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Text(_isUserIdVisible ? userId : '---------'),
+              ),
+            ),
+            SizedBox(
+              width: 24,
+              height: 24,
+              child: IconButton(
+                padding: EdgeInsets.zero,
+                icon: Icon(
+                  _isUserIdVisible ? Icons.visibility_off : Icons.visibility,
+                  size: 20,
+                ),
+                onPressed: () =>
+                    setState(() => _isUserIdVisible = !_isUserIdVisible),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
+  Widget _buildProfileRow(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 3),
+        decoration: BoxDecoration(
+          color: const Color(0xFFafeeee),
+          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: Colors.black),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(
+              width: 120,
+              child: Text(
+                '$label:',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Text(value),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "8985111562",
+    "project_id": "freemarket-cebe0",
+    "storage_bucket": "freemarket-cebe0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:8985111562:android:21299276d69f8577adc3f3",
+        "android_client_info": {
+          "package_name": "com.example.fm_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBeUXYMsmKQyLUhmGyg_nqaRR-HMk3qXbU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

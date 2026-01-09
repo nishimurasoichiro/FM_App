@@ -8,9 +8,9 @@ part of 'items_model.dart';
 
 _$ItemImpl _$$ItemImplFromJson(Map<String, dynamic> json) => _$ItemImpl(
   id: json['id'] as String,
-  buyerID: (json['buyerID'] as num?)?.toInt(),
+  buyerID: json['buyerID'] as String?,
   status: (json['status'] as num?)?.toInt(),
-  userId: (json['userId'] as num).toInt(),
+  userId: json['userId'] as String,
   name: json['name'] as String,
   price: (json['price'] as num).toInt(),
   explanation: json['explanation'] as String,

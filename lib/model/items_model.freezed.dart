@@ -22,9 +22,9 @@ Item _$ItemFromJson(Map<String, dynamic> json) {
 /// @nodoc
 mixin _$Item {
   String get id => throw _privateConstructorUsedError;
-  int? get buyerID => throw _privateConstructorUsedError;
+  String? get buyerID => throw _privateConstructorUsedError;
   int? get status => throw _privateConstructorUsedError;
-  int get userId => throw _privateConstructorUsedError;
+  String get userId => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
   int get price => throw _privateConstructorUsedError;
   String get explanation => throw _privateConstructorUsedError;
@@ -48,9 +48,9 @@ abstract class $ItemCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    int? buyerID,
+    String? buyerID,
     int? status,
-    int userId,
+    String userId,
     String name,
     int price,
     String explanation,
@@ -95,7 +95,7 @@ class _$ItemCopyWithImpl<$Res, $Val extends Item>
             buyerID: freezed == buyerID
                 ? _value.buyerID
                 : buyerID // ignore: cast_nullable_to_non_nullable
-                      as int?,
+                      as String?,
             status: freezed == status
                 ? _value.status
                 : status // ignore: cast_nullable_to_non_nullable
@@ -103,7 +103,7 @@ class _$ItemCopyWithImpl<$Res, $Val extends Item>
             userId: null == userId
                 ? _value.userId
                 : userId // ignore: cast_nullable_to_non_nullable
-                      as int,
+                      as String,
             name: null == name
                 ? _value.name
                 : name // ignore: cast_nullable_to_non_nullable
@@ -144,9 +144,9 @@ abstract class _$$ItemImplCopyWith<$Res> implements $ItemCopyWith<$Res> {
   @useResult
   $Res call({
     String id,
-    int? buyerID,
+    String? buyerID,
     int? status,
-    int userId,
+    String userId,
     String name,
     int price,
     String explanation,
@@ -188,7 +188,7 @@ class __$$ItemImplCopyWithImpl<$Res>
         buyerID: freezed == buyerID
             ? _value.buyerID
             : buyerID // ignore: cast_nullable_to_non_nullable
-                  as int?,
+                  as String?,
         status: freezed == status
             ? _value.status
             : status // ignore: cast_nullable_to_non_nullable
@@ -196,7 +196,7 @@ class __$$ItemImplCopyWithImpl<$Res>
         userId: null == userId
             ? _value.userId
             : userId // ignore: cast_nullable_to_non_nullable
-                  as int,
+                  as String,
         name: null == name
             ? _value.name
             : name // ignore: cast_nullable_to_non_nullable
@@ -248,11 +248,11 @@ class _$ItemImpl implements _Item {
   @override
   final String id;
   @override
-  final int? buyerID;
+  final String? buyerID;
   @override
   final int? status;
   @override
-  final int userId;
+  final String userId;
   @override
   final String name;
   @override
@@ -324,9 +324,9 @@ class _$ItemImpl implements _Item {
 abstract class _Item implements Item {
   const factory _Item({
     required final String id,
-    final int? buyerID,
+    final String? buyerID,
     final int? status,
-    required final int userId,
+    required final String userId,
     required final String name,
     required final int price,
     required final String explanation,
@@ -340,11 +340,11 @@ abstract class _Item implements Item {
   @override
   String get id;
   @override
-  int? get buyerID;
+  String? get buyerID;
   @override
   int? get status;
   @override
-  int get userId;
+  String get userId;
   @override
   String get name;
   @override
